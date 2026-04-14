@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio — Dark Aesthetic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- NAV -->
+<nav class="navbar-container">
+  <div class="top-bar">
+    <div class="logo">
+      <span class="diamond">◆</span> MULTIMEDIA
+    </div>
+    <div class="menu-burger">
+      <span></span>
+      <span></span>
+    </div>
+    <div class="menu-burger-dropdown">
+      <a href="#profile">HOME</a>
+    </div>
+  </div>
+
+  <div class="glass-nav-wrapper">
+    <ul class="glass-nav">
+      <li class="active"><a href="#">PROFIL</a></li>
+      <li><a href="#">VIDEO</a></li>
+      <li><a href="#">MUSIK</a></li>
+      <li><a href="#">GALERI</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- PROFILE -->
+<section id="profile" class="section profile-section">
+  <div class="profile-bg-text">ABOUT</div>
+  <div class="profile-container">
+    <div class="profile-image-wrap">
+      <div class="profile-img-frame circular">
+        <img src="./foto/enam.jpg" alt="Profile Photo" class="profile-img" id="profileImg1"
+          onerror="this.src='https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80'" />
+        <div class="profile-img-deco"></div>
+      </div>
+    </div>
+    <div class="profile-info">
+      <p class="profile-eyebrow">— Hello</p>
+      <h1 class="profile-name">Admaja <span class="italic">Bahari</span></h1>
+      <p class="profile-nim">student</p>
+      <div class="profile-divider"></div>
+      <p class="profile-bio">
+        Be yourself; the world doesn't cry when you're sad<br />
+        - Kim Gimyung
+      </p>
+      <div class="profile-tags"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section gallery-section">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Galeri</h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" class="section video-section">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Video</h2>
+  </div>
+  <div class="video-player-wrap">
+    <div class="video-container" id="videoContainer">
+      <video id="mainVideo" class="main-video" onerror="handleVideoError(this)">
+        <source src="./video/satu.mp4" type="video/mp4" />
+      </video>
+      <div class="video-overlay" id="videoOverlay">
+        <div class="video-center-controls">
+          <button class="vid-btn" onclick="skipVideo(-5)">
+            <svg viewBox="0 0 24 24"><path d="M11.99 5V1l-5 5 5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6h-2c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+          </button>
+          <button class="vid-btn vid-play-btn" onclick="toggleVideoPlay()" id="vidPlayBtn">
+            <svg viewBox="0 0 24 24" id="vidPlayIcon"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <button class="vid-btn" onclick="skipVideo(5)">
+            <svg viewBox="0 0 24 24"><path d="M12.01 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="video-controls" id="videoControls">
+        <div class="video-progress-wrap">
+          <input type="range" id="videoProgress" class="video-progress" value="0" min="0" max="100" step="0.1" oninput="seekVideo(this.value)" />
+          <div class="video-time">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+          </div>
+        </div>
+        <div class="video-ctrl-row">
+          <div class="ctrl-left">
+            <button class="ctrl-btn" onclick="prevVideo()">⏮</button>
+            <button class="ctrl-btn" onclick="toggleVideoPlay()" id="ctrlPlayBtn">▶</button>
+            <button class="ctrl-btn" onclick="nextVideo()">⏭</button>
+            <div class="volume-wrap">
+              <button class="ctrl-btn" onclick="toggleMute()" id="muteBtn">🔊</button>
+              <input type="range" id="videoVolume" class="volume-slider" value="80" min="0" max="100" oninput="setVideoVolume(this.value)" />
+            </div>
+          </div>
+          <div class="ctrl-right">
+            <span class="video-label" id="videoLabel">Video 1 / 4</span>
+            <button class="ctrl-btn" onclick="toggleFullscreen()">⛶</button>
+            <button class="ctrl-btn" onclick="toggleMiniPlayer()">⧉</button>
+          </div>
+        </div>
+      </div>
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="placeholder-content">
+          <div class="placeholder-icon">▶</div>
+          <p>Taruh file video di folder <code>video/</code></p>
+          <p class="placeholder-hint">satu.mp4 · dua.mp4 · tiga.mp4 · empat.mp4</p>
+        </div>
+      </div>
+    </div>
+    <div class="video-pagination">
+      <button class="page-btn prev-btn" onclick="prevVideo()">‹</button>
+      <button class="page-btn active" onclick="goToVideo(0)" id="page-0">1</button>
+      <button class="page-btn" onclick="goToVideo(1)" id="page-1">2</button>
+      <button class="page-btn" onclick="goToVideo(2)" id="page-2">3</button>
+      <button class="page-btn" onclick="goToVideo(3)" id="page-3">4</button>
+      <button class="page-btn next-btn" onclick="nextVideo()">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music" class="section music-section">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Musik</h2>
+  </div>
+  <div class="music-layout">
+    <div class="spotify-wrap">
+<p class="spotify-label">▸ Lyra</p>
+      <div class="yt-embed-wrap">
+        <iframe
+          id="ytEmbed"
+          width="100%" height="215"
+src="https://listen.lyramusic.app/playlist/507Guqpz3ppXeorskzkIMr"
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          style="border-radius:12px;">
+        </iframe>
+      </div>
+    </div>
+    <div class="audio-player-card">
+      <div class="audio-vinyl" id="audioVinyl">
+        <div class="vinyl-inner">♪</div>
+      </div>
+      <div class="audio-info">
+        <p class="audio-track-name" id="audioTrackName">Instrument Default</p>
+        <p class="audio-artist" id="audioArtist">Background Music</p>
+      </div>
+      <div class="lyrics-display" id="lyricsDisplay">
+        <div class="lyrics-lines" id="lyricsLines">
+          <p class="lyric-line" id="lyric0"></p>
+          <p class="lyric-line active" id="lyric1">♪ Sedang memutar instrumen...</p>
+          <p class="lyric-line" id="lyric2"></p>
+        </div>
+      </div>
+      <div class="audio-controls">
+        <div class="audio-progress-wrap">
+          <span class="audio-time-cur" id="audioCur">0:00</span>
+          <input type="range" id="audioProgress" class="audio-progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)" />
+          <span class="audio-time-total" id="audioTotal">0:00</span>
+        </div>
+        <div class="audio-btn-row">
+          <button class="audio-ctrl-btn" onclick="toggleShuffle()" id="shuffleBtn">⇄</button>
+          <button class="audio-ctrl-btn" onclick="audioSkip(-10)">⏪</button>
+          <button class="audio-ctrl-btn audio-play-main" onclick="toggleAudioPlay()" id="audioPlayBtn">▶</button>
+          <button class="audio-ctrl-btn" onclick="audioSkip(10)">⏩</button>
+          <button class="audio-ctrl-btn" onclick="toggleRepeat()" id="repeatBtn">↺</button>
+        </div>
+        <div class="audio-volume-row">
+          <span>🔈</span>
+          <input type="range" id="audioVolume" class="audio-volume-slider" value="70" min="0" max="100" oninput="setAudioVolume(this.value)" />
+          <span>🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="" />
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar" id="bottomBar">
+  <div class="bb-track">
+    <div class="bb-vinyl" id="bbVinyl">♪</div>
+    <div class="bb-track-info">
+      <span class="bb-name" id="bbTrackName">Instrument Default</span>
+      <span class="bb-artist" id="bbArtist">Background Music</span>
+    </div>
+  </div>
+  <div class="bb-controls">
+    <button class="bb-btn" onclick="audioSkip(-10)">⏪</button>
+    <button class="bb-btn bb-play" onclick="toggleAudioPlay()" id="bbPlayBtn">▶</button>
+    <button class="bb-btn" onclick="audioSkip(10)">⏩</button>
+  </div>
+  <div class="bb-right">
+    <div class="bb-progress-wrap">
+      <input type="range" id="bbProgress" class="bb-progress" value="0" min="0" max="100" step="0.1" oninput="syncBbSeek(this.value)" />
+    </div>
+    <div class="bb-vol-wrap">
+      <span>🔈</span>
+      <input type="range" id="bbVolume" class="bb-vol" value="70" min="0" max="100" oninput="setAudioVolume(this.value)" />
+    </div>
+  </div>
+</div>
+
+<audio id="instrumentAudio" loop>
+  <source src="./Instrument default/instrument.mp3" type="audio/mpeg" />
+</audio>
+<audio id="mainAudio">
+  <source src="./Instrument default/instrument.mp3" type="audio/mpeg" />
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
