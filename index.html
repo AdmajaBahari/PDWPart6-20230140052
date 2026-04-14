@@ -52,13 +52,13 @@
       </div>
     </div>
     <div class="profile-info">
-      <p class="profile-eyebrow">— Hello</p>
-      <h1 class="profile-name">Admaja <span class="italic">Bahari</span></h1>
-      <p class="profile-nim">student</p>
+      <p class="profile-eyebrow">— Admaja bahari</p>
+      <h1 class="profile-name">Qin <span class="italic">Shi Huang</span></h1>
+      <p class="profile-nim">raja pertama</p>
       <div class="profile-divider"></div>
       <p class="profile-bio">
-        Be yourself; the world doesn't cry when you're sad<br />
-        - Kim Gimyung
+        Your shadow covers my throne. You are too high, bow down to the king, Hao!.<br />
+        - Qin Shi Huang
       </p>
       <div class="profile-tags"></div>
     </div>
@@ -150,55 +150,21 @@
   </div>
   <div class="music-layout">
     <div class="spotify-wrap">
-<p class="spotify-label">▸ Lyra</p>
+      <p class="spotify-label">▸ Spotify</p>
       <div class="yt-embed-wrap">
         <iframe
-          id="ytEmbed"
-          width="100%" height="215"
-src="https://listen.lyramusic.app/playlist/507Guqpz3ppXeorskzkIMr"
-          title="YouTube video player"
+          id="spotifyEmbed"
+          width="100%" height="352"
+          src="https://open.spotify.com/embed/playlist/1F2xxqP93WSajYwofKZR00?utm_source=generator&theme=0"
+          title="Spotify Playlist"
           frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
           style="border-radius:12px;">
         </iframe>
       </div>
     </div>
-    <div class="audio-player-card">
-      <div class="audio-vinyl" id="audioVinyl">
-        <div class="vinyl-inner">♪</div>
-      </div>
-      <div class="audio-info">
-        <p class="audio-track-name" id="audioTrackName">Instrument Default</p>
-        <p class="audio-artist" id="audioArtist">Background Music</p>
-      </div>
-      <div class="lyrics-display" id="lyricsDisplay">
-        <div class="lyrics-lines" id="lyricsLines">
-          <p class="lyric-line" id="lyric0"></p>
-          <p class="lyric-line active" id="lyric1">♪ Sedang memutar instrumen...</p>
-          <p class="lyric-line" id="lyric2"></p>
-        </div>
-      </div>
-      <div class="audio-controls">
-        <div class="audio-progress-wrap">
-          <span class="audio-time-cur" id="audioCur">0:00</span>
-          <input type="range" id="audioProgress" class="audio-progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)" />
-          <span class="audio-time-total" id="audioTotal">0:00</span>
-        </div>
-        <div class="audio-btn-row">
-          <button class="audio-ctrl-btn" onclick="toggleShuffle()" id="shuffleBtn">⇄</button>
-          <button class="audio-ctrl-btn" onclick="audioSkip(-10)">⏪</button>
-          <button class="audio-ctrl-btn audio-play-main" onclick="toggleAudioPlay()" id="audioPlayBtn">▶</button>
-          <button class="audio-ctrl-btn" onclick="audioSkip(10)">⏩</button>
-          <button class="audio-ctrl-btn" onclick="toggleRepeat()" id="repeatBtn">↺</button>
-        </div>
-        <div class="audio-volume-row">
-          <span>🔈</span>
-          <input type="range" id="audioVolume" class="audio-volume-slider" value="70" min="0" max="100" oninput="setAudioVolume(this.value)" />
-          <span>🔊</span>
-        </div>
-      </div>
-    </div>
+
   </div>
 </section>
 
@@ -218,9 +184,9 @@ src="https://listen.lyramusic.app/playlist/507Guqpz3ppXeorskzkIMr"
     </div>
   </div>
   <div class="bb-controls">
-    <button class="bb-btn" onclick="audioSkip(-10)">⏪</button>
-    <button class="bb-btn bb-play" onclick="toggleAudioPlay()" id="bbPlayBtn">▶</button>
-    <button class="bb-btn" onclick="audioSkip(10)">⏩</button>
+    <button class="bb-btn" onclick="instrSkip(-10)">⏪</button>
+    <button class="bb-btn bb-play" onclick="toggleInstrPlay()" id="bbPlayBtn">⏸</button>
+    <button class="bb-btn" onclick="instrSkip(10)">⏩</button>
   </div>
   <div class="bb-right">
     <div class="bb-progress-wrap">
@@ -228,16 +194,13 @@ src="https://listen.lyramusic.app/playlist/507Guqpz3ppXeorskzkIMr"
     </div>
     <div class="bb-vol-wrap">
       <span>🔈</span>
-      <input type="range" id="bbVolume" class="bb-vol" value="70" min="0" max="100" oninput="setAudioVolume(this.value)" />
+      <input type="range" id="bbVolume" class="bb-vol" value="40" min="0" max="100" oninput="setInstrVolume(this.value)" />
     </div>
   </div>
 </div>
 
 <audio id="instrumentAudio" loop>
-  <source src="./Instrument default/instrument.mp3" type="audio/mpeg" />
-</audio>
-<audio id="mainAudio">
-  <source src="./Instrument default/instrument.mp3" type="audio/mpeg" />
+  <source src="./Instrument default/default.mp3" type="audio/mpeg" />
 </audio>
 
 <script src="script.js"></script>

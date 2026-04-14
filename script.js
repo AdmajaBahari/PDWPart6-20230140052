@@ -2,21 +2,6 @@
    DARK AESTHETIC PORTFOLIO — MAIN SCRIPT
    ═══════════════════════════════════════════════════ */
 
-/* ── LYRICS DATA ── */
-const LYRICS = [
-  { time: 0,   lines: ['♪ Instrumen sedang memutar', 'Nikmati musiknya...', ''] },
-  { time: 5,   lines: ['Melodi mengalir pelan', 'Membawa rasa yang dalam', '...'] },
-  { time: 12,  lines: ['Nada demi nada bersatu', 'Dalam harmoni yang indah', '♪'] },
-  { time: 20,  lines: ['Suara yang mengalun lembut', 'Menyentuh setiap sudut hati', '...'] },
-  { time: 28,  lines: ['Ritme yang terus berdenyut', 'Mengikuti detak semesta', '♪'] },
-  { time: 36,  lines: ['Musik adalah bahasa jiwa', 'Tanpa kata namun bermakna', '...'] },
-  { time: 44,  lines: ['Setiap nada adalah cerita', 'Yang tertulis dalam waktu', '♪'] },
-  { time: 52,  lines: ['Biarkan melodi membawamu', 'Ke tempat yang damai', '...'] },
-  { time: 60,  lines: ['Di sini, dalam keheningan', 'Musik berbicara keras', '♪'] },
-  { time: 68,  lines: ['Irama yang tak pernah berhenti', 'Seperti ombak di lautan', '...'] },
-  { time: 76,  lines: ['Harmoni yang sempurna', 'Terlahir dari ketulusan', '♪'] },
-];
-
 /* ─── GALLERY LIST — dari folder ./foto/ ─── */
 const GALLERY_LIST = [
   './foto/satu.jpg',
@@ -163,118 +148,23 @@ mainVideo.addEventListener('pause', () => {
   isVideoPlaying = false; resumeInstrumentIfNoMedia(); updatePlayBtns();
 });
 
-/* ─── AUDIO PLAYER ─── */
-const mainAudio     = document.getElementById('mainAudio');
-const audioProgress = document.getElementById('audioProgress');
-const audioCur      = document.getElementById('audioCur');
-const audioTotal    = document.getElementById('audioTotal');
-const audioPlayBtn  = document.getElementById('audioPlayBtn');
-const audioVinyl    = document.getElementById('audioVinyl');
+/* ─── INSTRUMENT (BG AUDIO) ─── */
+const instrAudio    = document.getElementById('instrumentAudio');
 const bbVinyl       = document.getElementById('bbVinyl');
 const bbProgress    = document.getElementById('bbProgress');
 const bbPlayBtn     = document.getElementById('bbPlayBtn');
 
-let isAudioPlaying = false;
-let isRepeat = false;
-let isShuffle = false;
-let currentLyricIndex = 0;
-
-mainAudio.volume = 0.7;
-
-function toggleAudioPlay() {
-  if (mainAudio.paused) {
-    mainAudio.play().then(() => {
-      isAudioPlaying = true;
-      pauseInstrumentForMedia();
-      audioPlayBtn.textContent = '⏸';
-      bbPlayBtn.textContent = '⏸';
-      audioVinyl.classList.add('spinning');
-      bbVinyl.classList.add('spinning');
-    }).catch(e => console.log('Audio play error:', e));
-  } else {
-    mainAudio.pause();
-    isAudioPlaying = false;
-    audioPlayBtn.textContent = '▶';
-    bbPlayBtn.textContent = '▶';
-    audioVinyl.classList.remove('spinning');
-    bbVinyl.classList.remove('spinning');
-    resumeInstrumentIfNoMedia();
-  }
-}
-
-function audioSkip(secs) {
-  mainAudio.currentTime = Math.max(0, Math.min(mainAudio.duration || 0, mainAudio.currentTime + secs));
-}
-function seekAudio(val) {
-  if (mainAudio.duration) mainAudio.currentTime = (val / 100) * mainAudio.duration;
-}
-function syncBbSeek(val) { seekAudio(val); audioProgress.value = val; }
-function setAudioVolume(val) {
-  mainAudio.volume = val / 100;
-  document.getElementById('audioVolume').value = val;
-  document.getElementById('bbVolume').value = val;
-}
-function toggleRepeat() {
-  isRepeat = !isRepeat;
-  mainAudio.loop = isRepeat;
-  document.getElementById('repeatBtn').classList.toggle('active', isRepeat);
-}
-function toggleShuffle() {
-  isShuffle = !isShuffle;
-  document.getElementById('shuffleBtn').classList.toggle('active', isShuffle);
-}
-
-mainAudio.addEventListener('timeupdate', () => {
-  if (mainAudio.duration) {
-    const pct = (mainAudio.currentTime / mainAudio.duration) * 100;
-    audioProgress.value = pct;
-    bbProgress.value = pct;
-    audioCur.textContent = formatTime(mainAudio.currentTime);
-    updateLyrics(mainAudio.currentTime);
-  }
-});
-mainAudio.addEventListener('loadedmetadata', () => {
-  audioTotal.textContent = formatTime(mainAudio.duration);
-});
-mainAudio.addEventListener('ended', () => {
-  isAudioPlaying = false;
-  audioPlayBtn.textContent = '▶';
-  bbPlayBtn.textContent = '▶';
-  audioVinyl.classList.remove('spinning');
-  bbVinyl.classList.remove('spinning');
-  resumeInstrumentIfNoMedia();
-});
-
-/* ─── LYRICS ─── */
-function updateLyrics(currentTime) {
-  let activeIdx = 0;
-  for (let i = 0; i < LYRICS.length; i++) {
-    if (currentTime >= LYRICS[i].time) activeIdx = i;
-  }
-  if (activeIdx !== currentLyricIndex) { currentLyricIndex = activeIdx; renderLyrics(activeIdx); }
-}
-function renderLyrics(idx) {
-  const prev = LYRICS[idx - 1] || { lines: ['', '', ''] };
-  const curr = LYRICS[idx];
-  const next = LYRICS[idx + 1] || { lines: ['', '', ''] };
-  document.getElementById('lyric0').textContent = prev.lines[1] || '';
-  document.getElementById('lyric1').textContent = curr.lines[1] || '';
-  document.getElementById('lyric2').textContent = next.lines[1] || '';
-}
-
-/* ─── INSTRUMENT (BG AUDIO) ─── */
-const instrAudio = document.getElementById('instrumentAudio');
 let instrPlaying = false;
 let instrWasPlaying = false;
 
-instrAudio.src = './Instrument default/instrument.mp3';
 instrAudio.volume = 0.4;
 
 /* Auto-start instrument on first interaction */
 function tryAutoPlayInstrument() {
-  if (!instrPlaying && mainAudio.paused && mainVideo.paused) {
+  if (!instrPlaying && mainVideo.paused) {
     instrAudio.play().then(() => {
       instrPlaying = true;
+      updateInstrUI();
     }).catch(() => {});
   }
 }
@@ -283,6 +173,7 @@ function tryAutoPlayInstrument() {
 window.addEventListener('load', () => {
   instrAudio.play().then(() => {
     instrPlaying = true;
+    updateInstrUI();
   }).catch(() => {
     /* Fallback: play on first click */
     document.addEventListener('click', function startInstr() {
@@ -295,58 +186,93 @@ window.addEventListener('load', () => {
 function pauseInstrumentForMedia() {
   if (!instrAudio.paused) {
     instrAudio.pause();
+    instrPlaying = false;
     instrWasPlaying = true;
+    updateInstrUI();
   }
 }
 
 function resumeInstrumentIfNoMedia() {
-  if (instrWasPlaying && mainAudio.paused && mainVideo.paused) {
+  if (instrWasPlaying && mainVideo.paused) {
     instrAudio.play().then(() => {
       instrPlaying = true;
       instrWasPlaying = false;
+      updateInstrUI();
     }).catch(() => {});
   }
 }
 
-/* ─── LYRA / IFRAME MEDIA PAUSE DETECTION ─── */
-let musicSectionVisible = false;
-const musicSection = document.getElementById('music');
-if (musicSection) {
-  const obs = new IntersectionObserver(entries => {
-    musicSectionVisible = entries[0].isIntersecting;
-    if (musicSectionVisible && mainAudio.paused && mainVideo.paused) {
-      pauseInstrumentForMedia(); // Pause instr saat scroll ke music/Lyra
-    } else if (!musicSectionVisible) {
-      resumeInstrumentIfNoMedia();
-    }
-  }, { threshold: 0.1 });
-  obs.observe(musicSection);
+function updateInstrUI() {
+  if (bbPlayBtn) bbPlayBtn.textContent = instrPlaying ? '⏸' : '▶';
+  if (bbVinyl) {
+    if (instrPlaying) bbVinyl.classList.add('spinning');
+    else bbVinyl.classList.remove('spinning');
+  }
 }
 
-window.addEventListener('message', function(event) {
-  if (!event.origin.includes('lyramusic.app')) return;
-  try {
-    const data = event.data;
-    // Lyra postMessage detection (generic)
-    if (data && (data.playing || data.state === 'playing')) {
-      pauseInstrumentForMedia();
-    } else if (data && data.paused) {
-      resumeInstrumentIfNoMedia();
-    }
-  } catch(e) {}
+/* ─── BOTTOM BAR controls instrAudio ─── */
+function toggleInstrPlay() {
+  if (instrAudio.paused) {
+    instrAudio.play().then(() => {
+      instrPlaying = true;
+      instrWasPlaying = false;
+      updateInstrUI();
+    }).catch(() => {});
+  } else {
+    instrAudio.pause();
+    instrPlaying = false;
+    instrWasPlaying = false; // manual pause: don't auto-resume
+    updateInstrUI();
+  }
+}
+
+function instrSkip(secs) {
+  instrAudio.currentTime = Math.max(0, Math.min(instrAudio.duration || 0, instrAudio.currentTime + secs));
+}
+
+function syncBbSeek(val) {
+  if (instrAudio.duration) instrAudio.currentTime = (val / 100) * instrAudio.duration;
+}
+
+function setInstrVolume(val) {
+  instrAudio.volume = val / 100;
+}
+
+instrAudio.addEventListener('timeupdate', () => {
+  if (instrAudio.duration && bbProgress) {
+    bbProgress.value = (instrAudio.currentTime / instrAudio.duration) * 100;
+  }
 });
 
-/* Enable Lyra interaction */
-window.addEventListener('DOMContentLoaded', () => {
-  const lyraFrame = document.getElementById('ytEmbed');
-  if (lyraFrame) {
-    lyraFrame.addEventListener('load', () => {
-      // Request any API if available
-      try {
-        lyraFrame.contentWindow.postMessage({ event: 'listening' }, '*');
-      } catch(e) {}
-    });
+/* ─── SPOTIFY IFRAME — Pause instrument when user interacts ─── */
+window.addEventListener('blur', function() {
+  setTimeout(() => {
+    const active = document.activeElement;
+    if (active && active.id === 'spotifyEmbed') {
+      pauseInstrumentForMedia();
+    }
+  }, 100);
+});
+
+window.addEventListener('focus', function() {
+  if (mainVideo.paused) {
+    resumeInstrumentIfNoMedia();
   }
+});
+
+/* Spotify postMessage events */
+window.addEventListener('message', function(event) {
+  if (!event.origin.includes('spotify.com')) return;
+  try {
+    const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+    if (data && data.type === 'playback_update') {
+      if (data.payload && !data.payload.isPaused) {
+        pauseInstrumentForMedia();
+      } else if (data.payload && data.payload.isPaused) {
+        resumeInstrumentIfNoMedia();
+      }
+    }
+  } catch(e) {}
 });
 
 /* ─── LIGHTBOX ─── */
@@ -376,7 +302,6 @@ function formatTime(secs) {
 /* ─── INIT ─── */
 window.addEventListener('DOMContentLoaded', () => {
   loadVideo(0);
-  renderLyrics(0);
 
   /* Dynamic gallery from GALLERY_LIST */
   const galleryGrid = document.getElementById('galleryGrid');
@@ -400,9 +325,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const tag = document.activeElement.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     switch(e.code) {
-      case 'Space': e.preventDefault(); toggleAudioPlay(); break;
-      case 'ArrowRight': audioSkip(10); break;
-      case 'ArrowLeft': audioSkip(-10); break;
+      case 'Space': e.preventDefault(); toggleInstrPlay(); break;
       case 'KeyM': toggleMute(); break;
     }
   });
